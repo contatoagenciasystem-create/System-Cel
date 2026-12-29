@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +6,7 @@
 <title>SYSTEM | Tecnologia</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
  --bg:#080b10;--panel:#101722;--panel2:#172333;
@@ -47,6 +47,7 @@ main{max-width:1200px;margin:auto;padding:30px 20px 70px;min-height:75vh}
 .hero p{color:#a5b3c5;line-height:1.8;max-width:470px}
 .primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:700}
 .primary:hover{background:var(--blue2)}
+.primary:disabled{opacity:.6;cursor:not-allowed}
 .secondary{background:#1b293a;color:white;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
 .section-head{margin-bottom:24px}
 .section-head h1{font-size:32px;margin:7px 0}
@@ -94,6 +95,7 @@ main{max-width:1200px;margin:auto;padding:30px 20px 70px;min-height:75vh}
 .contact-card a{color:#72b5ff;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:27px 20px;text-align:center;color:var(--muted);font-size:12px}
 footer strong{color:white}
+.footer-credit{margin-top:8px;color:#72b5ff;font-weight:700;letter-spacing:.5px}
 @media(max-width:600px){
  main{padding:20px 15px 50px}
  .hero{min-height:350px}
@@ -104,6 +106,7 @@ footer strong{color:white}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -120,119 +123,131 @@ footer strong{color:white}
   <div class="logo">SYS<span>TEM</span></div>
   <button class="close-btn" onclick="closeMenu()">×</button>
  </div>
+
  <div class="drawer-label">PAINEL</div>
  <button class="drawer-link admin" data-page="admin" onclick="navigate('admin')"><span class="ico">⚙</span> ADMIN</button>
+
  <div class="drawer-label">NAVEGAÇÃO</div>
  <button class="drawer-link active" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span> Início</button>
  <button class="drawer-link" data-page="contact" onclick="navigate('contact')"><span class="ico">☎</span> Entrar em contato</button>
+
  <div class="drawer-label">CATEGORIAS</div>
  <div id="categoryMenu"></div>
+
  <button class="drawer-link" data-page="repairs" onclick="navigate('repairs')"><span class="ico">🔧</span> Assistência Técnica</button>
  <button class="drawer-link" data-page="offers" onclick="navigate('offers')"><span class="ico">％</span> Ofertas</button>
 </aside>
 
 <main>
- <section id="homePage" class="page">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">BEM-VINDO À SYSTEM</div>
-    <h1>Tecnologia do seu <span>jeito.</span></h1>
-    <p>Descubra novidades, encontre seus acessórios favoritos e conheça nossas soluções em tecnologia.</p>
-    <button class="primary" onclick="navigate('category',categories[0]?.id)">Explorar loja</button>
-   </div>
-  </div>
- </section>
 
- <section id="categoryPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">EXPLORE A SYSTEM</div>
-   <h1 id="categoryTitle">Produtos</h1>
-   <div class="section-desc" id="categoryDescription"></div>
+<section id="homePage" class="page">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">BEM-VINDO À SYSTEM</div>
+   <h1>Tecnologia do seu <span>jeito.</span></h1>
+   <p>Descubra novidades, encontre seus acessórios favoritos e conheça nossas soluções em tecnologia.</p>
+   <button class="primary" onclick="navigate('category',categories[0]?.id)">Explorar loja</button>
   </div>
-  <div class="grid" id="productGrid"></div>
- </section>
+ </div>
+</section>
 
- <section id="contactPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">FALE COM A SYSTEM</div>
-   <h1>Entrar em contato</h1>
-   <div class="section-desc">Confira nossos canais de atendimento e venha conhecer nossa loja.</div>
-  </div>
-  <div class="contact-grid">
-   <div class="contact-card"><div class="contact-icon">📍</div><h3>Endereço</h3><p id="contactAddress">Endereço não informado.</p><a id="mapLink" href="#" target="_blank" class="hidden">Ver localização no mapa</a></div>
-   <div class="contact-card"><div class="contact-icon">☎</div><h3>Telefone</h3><p id="contactPhone">Telefone não informado.</p><a id="phoneLink" href="#" class="hidden">Ligar para a loja</a></div>
-   <div class="contact-card"><div class="contact-icon">💬</div><h3>WhatsApp</h3><p id="contactWhatsApp">WhatsApp não informado.</p><a id="whatsLink" href="#" target="_blank" class="hidden">Conversar pelo WhatsApp</a></div>
-   <div class="contact-card"><div class="contact-icon">✉</div><h3>E-mail</h3><p id="contactEmail">E-mail não informado.</p><a id="emailLink" href="#" class="hidden">Enviar e-mail</a></div>
-   <div class="contact-card"><div class="contact-icon">🕒</div><h3>Horário de atendimento</h3><p id="contactHours">Horários não informados.</p></div>
-  </div>
- </section>
+<section id="categoryPage" class="page hidden">
+ <div class="section-head">
+  <div class="eyebrow">EXPLORE A SYSTEM</div>
+  <h1 id="categoryTitle">Produtos</h1>
+  <div class="section-desc" id="categoryDescription"></div>
+ </div>
+ <div class="grid" id="productGrid"></div>
+</section>
 
- <section id="repairsPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">CUIDAMOS DO SEU APARELHO</div>
-   <h1>Assistência Técnica</h1>
-   <div class="section-desc">Conheça nossos serviços e solicite um atendimento.</div>
-  </div>
-  <div class="grid" id="serviceGrid"></div>
-  <div style="height:25px"></div>
-  <div class="form-box" id="repairFormBox">
-   <h3>Solicitar atendimento</h3>
-   <form id="repairForm">
-    <div class="field"><label>Seu nome</label><input id="customerName" required></div>
-    <div class="field"><label>WhatsApp</label><input id="customerPhone" required></div>
-    <div class="field"><label>Modelo do aparelho</label><input id="device" required></div>
-    <div class="field"><label>Serviço ou problema</label><textarea id="problem" required></textarea></div>
-    <button class="primary">Enviar solicitação</button>
-   </form>
-   <div id="repairMessage"></div>
-  </div>
- </section>
+<section id="contactPage" class="page hidden">
+ <div class="section-head">
+  <div class="eyebrow">FALE COM A SYSTEM</div>
+  <h1>Entrar em contato</h1>
+  <div class="section-desc">Confira nossos canais de atendimento e venha conhecer nossa loja.</div>
+ </div>
 
- <section id="offersPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">SELEÇÃO ESPECIAL</div>
-   <h1>Ofertas</h1>
-   <div class="section-desc">Produtos selecionados e oportunidades especiais.</div>
-  </div>
-  <div class="grid" id="offersGrid"></div>
- </section>
+ <div class="contact-grid">
+  <div class="contact-card"><div class="contact-icon">📍</div><h3>Endereço</h3><p id="contactAddress">Endereço não informado.</p><a id="mapLink" href="#" target="_blank" class="hidden">Ver localização no mapa</a></div>
+  <div class="contact-card"><div class="contact-icon">☎</div><h3>Telefone</h3><p id="contactPhone">Telefone não informado.</p><a id="phoneLink" href="#" class="hidden">Ligar para a loja</a></div>
+  <div class="contact-card"><div class="contact-icon">💬</div><h3>WhatsApp</h3><p id="contactWhatsApp">WhatsApp não informado.</p><a id="whatsLink" href="#" target="_blank" class="hidden">Conversar pelo WhatsApp</a></div>
+  <div class="contact-card"><div class="contact-icon">✉</div><h3>E-mail</h3><p id="contactEmail">E-mail não informado.</p><a id="emailLink" href="#" class="hidden">Enviar e-mail</a></div>
+  <div class="contact-card"><div class="contact-icon">🕒</div><h3>Horário de atendimento</h3><p id="contactHours">Horários não informados.</p></div>
+ </div>
+</section>
 
- <section id="adminPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">ÁREA RESTRITA</div>
-   <h1>Painel administrativo</h1>
-   <div class="section-desc">Gerencie os produtos e as informações da SYSTEM.</div>
-  </div>
-  <div id="loginBox" class="form-box">
-   <h3>Entrar no painel</h3>
-   <form id="loginForm">
-    <div class="field"><label>E-mail</label><input id="loginEmail" type="email" required></div>
-    <div class="field"><label>Senha</label><input id="loginPassword" type="password" required></div>
-    <button class="primary">Entrar</button>
-   </form>
-   <div id="loginMessage"></div>
+<section id="repairsPage" class="page hidden">
+ <div class="section-head">
+  <div class="eyebrow">CUIDAMOS DO SEU APARELHO</div>
+  <h1>Assistência Técnica</h1>
+  <div class="section-desc">Conheça nossos serviços e solicite um atendimento.</div>
+ </div>
+
+ <div class="grid" id="serviceGrid"></div>
+ <div style="height:25px"></div>
+
+ <div class="form-box" id="repairFormBox">
+  <h3>Solicitar atendimento</h3>
+  <form id="repairForm">
+   <div class="field"><label>Seu nome</label><input id="customerName" required></div>
+   <div class="field"><label>WhatsApp</label><input id="customerPhone" required></div>
+   <div class="field"><label>Modelo do aparelho</label><input id="device" required></div>
+   <div class="field"><label>Serviço ou problema</label><textarea id="problem" required></textarea></div>
+   <button class="primary" type="submit">Enviar solicitação</button>
+  </form>
+  <div id="repairMessage"></div>
+ </div>
+</section>
+
+<section id="offersPage" class="page hidden">
+ <div class="section-head">
+  <div class="eyebrow">SELEÇÃO ESPECIAL</div>
+  <h1>Ofertas</h1>
+  <div class="section-desc">Produtos selecionados e oportunidades especiais.</div>
+ </div>
+ <div class="grid" id="offersGrid"></div>
+</section>
+
+<section id="adminPage" class="page hidden">
+ <div class="section-head">
+  <div class="eyebrow">ÁREA RESTRITA</div>
+  <h1>Painel administrativo</h1>
+  <div class="section-desc">Gerencie os produtos e as informações da SYSTEM.</div>
+ </div>
+
+ <div id="loginBox" class="form-box">
+  <h3>Entrar no painel</h3>
+  <form id="loginForm">
+   <div class="field"><label>E-mail</label><input id="loginEmail" type="email" required></div>
+   <div class="field"><label>Senha</label><input id="loginPassword" type="password" required></div>
+   <button class="primary" type="submit">Entrar</button>
+  </form>
+  <div id="loginMessage"></div>
+ </div>
+
+ <div id="dashboard" class="admin-panel hidden">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+   <div><h2>Gerenciar loja</h2><div class="section-desc">Painel da SYSTEM</div></div>
+   <button class="secondary" onclick="logout()">Sair</button>
   </div>
 
-  <div id="dashboard" class="admin-panel hidden">
-   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-    <div><h2>Gerenciar loja</h2><div class="section-desc">Painel da SYSTEM</div></div>
-    <button class="secondary" onclick="logout()">Sair</button>
-   </div>
-   <div class="admin-tabs">
-    <button class="active" onclick="adminTab('settings',this)">Loja e contato</button>
-    <button onclick="adminTab('categories',this)">Categorias</button>
-    <button onclick="adminTab('products',this)">Produtos</button>
-    <button onclick="adminTab('services',this)">Serviços</button>
-    <button onclick="adminTab('requests',this)">Solicitações</button>
-   </div>
-   <div class="admin-content" id="adminContent"></div>
+  <div class="admin-tabs">
+   <button class="active" onclick="adminTab('settings',this)">Loja e contato</button>
+   <button onclick="adminTab('categories',this)">Categorias</button>
+   <button onclick="adminTab('products',this)">Produtos</button>
+   <button onclick="adminTab('services',this)">Serviços</button>
+   <button onclick="adminTab('requests',this)">Solicitações</button>
   </div>
- </section>
+
+  <div class="admin-content" id="adminContent"></div>
+ </div>
+</section>
+
 </main>
 
 <footer>
  <strong>SYSTEM</strong> — Tecnologia, inovação e confiança.
- <div style="margin-top:8px">Site demonstrativo</div>
+ <div class="footer-credit">By @Alisson7z_</div>
 </footer>
 
 <script>
@@ -241,7 +256,7 @@ const SUPABASE_KEY='sb_publishable_3TusuJMyF9un9izsh97zxg_2IRUDa9j';
 const BUCKET='system-fotos';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null,ownerId=null;
+let currentUser=null,ownerId=null,storeOwnerId=null;
 let categories=[],products=[],services=[],storeSettings={};
 let activePage='home',activeCategory=null;
 let storeWhatsApp='';
@@ -254,6 +269,7 @@ const demoCategories=[
  {id:'demo-carregadores',name:'Carregadores',description:'Energia para acompanhar você'},
  {id:'demo-protecao',name:'Capinhas e Proteção',description:'Proteção e estilo'}
 ];
+
 const demoProducts=[
  {id:'d1',category_id:'demo-celulares',name:'Smartphone Pro',description:'Desempenho e tecnologia para o dia a dia.',price:1899,image_url:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700'},
  {id:'d2',category_id:'demo-celulares',name:'Smartphone Plus',description:'Tela ampla e ótima experiência.',price:1499,image_url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700'},
@@ -266,65 +282,112 @@ const demoProducts=[
 ];
 
 function esc(v=''){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
+
 function money(v){
  return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 }
+
 function toggleMenu(){
  document.getElementById('drawer').classList.toggle('open');
  document.getElementById('overlay').classList.toggle('open');
 }
+
 function closeMenu(){
  document.getElementById('drawer').classList.remove('open');
  document.getElementById('overlay').classList.remove('open');
 }
+
+/* Exibe somente a página selecionada. */
 function showPage(id){
- ['homePage','categoryPage','contactPage','repairsPage','offersPage','adminPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('main .page').forEach(page=>{
+  page.classList.add('hidden');
+ });
+
+ const selected=document.getElementById(id);
+ if(selected)selected.classList.remove('hidden');
 }
+
 function navigate(page,value){
- closeMenu();activePage=page;
+ closeMenu();
+ activePage=page;
+
  document.querySelectorAll('.drawer-link').forEach(b=>b.classList.remove('active'));
+
  if(page==='home'){
-  showPage('homePage');document.querySelector('[data-page="home"]').classList.add('active');
+  showPage('homePage');
+  document.querySelector('[data-page="home"]').classList.add('active');
  }
+
  if(page==='contact'){
-  showPage('contactPage');document.querySelector('[data-page="contact"]').classList.add('active');renderContact();
+  showPage('contactPage');
+  document.querySelector('[data-page="contact"]').classList.add('active');
+  renderContact();
  }
+
  if(page==='category'){
   activeCategory=value;
   const cat=categories.find(c=>String(c.id)===String(value)||c.name===value);
   if(!cat)return;
-  showPage('categoryPage');renderCategory(cat);
-  document.querySelectorAll('[data-category]').forEach(b=>{if(b.dataset.category===String(cat.id))b.classList.add('active')});
+
+  showPage('categoryPage');
+  renderCategory(cat);
+
+  document.querySelectorAll('[data-category]').forEach(b=>{
+   if(b.dataset.category===String(cat.id))b.classList.add('active');
+  });
  }
+
  if(page==='repairs'){
-  showPage('repairsPage');document.querySelector('[data-page="repairs"]').classList.add('active');renderServices();
+  showPage('repairsPage');
+  document.querySelector('[data-page="repairs"]').classList.add('active');
+  renderServices();
  }
+
  if(page==='offers'){
-  showPage('offersPage');document.querySelector('[data-page="offers"]').classList.add('active');renderOffers();
+  showPage('offersPage');
+  document.querySelector('[data-page="offers"]').classList.add('active');
+  renderOffers();
  }
+
  if(page==='admin'){
-  showPage('adminPage');document.querySelector('[data-page="admin"]').classList.add('active');
-  if(currentUser){document.getElementById('loginBox').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden')}
+  showPage('adminPage');
+  document.querySelector('[data-page="admin"]').classList.add('active');
+
+  if(currentUser){
+   document.getElementById('loginBox').classList.add('hidden');
+   document.getElementById('dashboard').classList.remove('hidden');
+  }
  }
 }
+
 function renderMenu(){
  document.getElementById('categoryMenu').innerHTML=categories.map(c=>`
   <button class="drawer-link" data-category="${esc(c.id)}" onclick="navigate('category','${esc(c.id)}')">
    <span class="ico">▣</span>${esc(c.name)}
-  </button>`).join('');
+  </button>
+ `).join('');
 }
+
 function renderCategory(cat){
  document.getElementById('categoryTitle').textContent=cat.name;
  document.getElementById('categoryDescription').textContent=cat.description||'Confira os produtos desta categoria.';
+
  const list=products.filter(p=>String(p.category_id)===String(cat.id));
- document.getElementById('productGrid').innerHTML=list.length?list.map(productCard).join():'<div class="empty">Ainda não há produtos nesta categoria.</div>';
+
+ document.getElementById('productGrid').innerHTML=list.length
+  ?list.map(productCard).join('')
+  :'<div class="empty">Ainda não há produtos nesta categoria.</div>';
 }
+
 function productCard(p){
  return `<article class="product">
-  <img src="${esc(p.image_url||'https://placehold.co/600x400/101722/1680ff?text=SYSTEM')}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x400/101722/1680ff?text=SYSTEM'">
+  <img src="${esc(p.image_url||'https://placehold.co/600x400/101722/1680ff?text=SYSTEM')}"
+   alt="${esc(p.name)}"
+   onerror="this.src='https://placehold.co/600x400/101722/1680ff?text=SYSTEM'">
   <div class="product-info">
    <h3>${esc(p.name)}</h3>
    <p>${esc(p.description||'Produto disponível na SYSTEM.')}</p>
@@ -333,35 +396,60 @@ function productCard(p){
   </div>
  </article>`;
 }
+
 function renderOffers(){
  const list=products.filter(p=>p.featured===true);
- document.getElementById('offersGrid').innerHTML=list.length?list.map(productCard).join():'<div class="empty">Em breve teremos ofertas especiais por aqui.</div>';
+
+ document.getElementById('offersGrid').innerHTML=list.length
+  ?list.map(productCard).join('')
+  :'<div class="empty">Em breve teremos ofertas especiais por aqui.</div>';
 }
+
 function contactProduct(name){
  const message=encodeURIComponent('Olá! Tenho interesse no produto '+name+'.');
- if(storeWhatsApp)window.open('https://wa.me/'+storeWhatsApp+'?text='+message,'_blank');
- else alert('Entre em contato com a loja para consultar este produto.');
+
+ if(storeWhatsApp){
+  window.open('https://wa.me/'+storeWhatsApp+'?text='+message,'_blank');
+ }else{
+  alert('Entre em contato com a loja para consultar este produto.');
+ }
 }
+
 function renderContact(){
  const s=storeSettings||{};
- const address=s.address||'Endereço não informado.';
- const phone=s.phone||'';
- const whats=s.whatsapp||'';
- const email=s.email||'';
- document.getElementById('contactAddress').textContent=address;
- document.getElementById('contactPhone').textContent=phone||'Telefone não informado.';
- document.getElementById('contactWhatsApp').textContent=whats||'WhatsApp não informado.';
- document.getElementById('contactEmail').textContent=email||'E-mail não informado.';
+
+ document.getElementById('contactAddress').textContent=s.address||'Endereço não informado.';
+ document.getElementById('contactPhone').textContent=s.phone||'Telefone não informado.';
+ document.getElementById('contactWhatsApp').textContent=s.whatsapp||'WhatsApp não informado.';
+ document.getElementById('contactEmail').textContent=s.email||'E-mail não informado.';
  document.getElementById('contactHours').textContent=s.opening_hours||'Horários não informados.';
+
  const map=document.getElementById('mapLink');
- if(s.address){map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address);map.classList.remove('hidden')}else map.classList.add('hidden');
+ if(s.address){
+  map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address);
+  map.classList.remove('hidden');
+ }else map.classList.add('hidden');
+
  const phoneLink=document.getElementById('phoneLink');
- if(phone){phoneLink.href='tel:'+phone.replace(/[^\d+]/g,'');phoneLink.classList.remove('hidden')}else phoneLink.classList.add('hidden');
+ if(s.phone){
+  phoneLink.href='tel:'+s.phone.replace(/[^\d+]/g,'');
+  phoneLink.classList.remove('hidden');
+ }else phoneLink.classList.add('hidden');
+
  const whatsLink=document.getElementById('whatsLink');
- if(whats){whatsLink.href='https://wa.me/'+whats.replace(/\D/g,'');whatsLink.classList.remove('hidden')}else whatsLink.classList.add('hidden');
+ if(s.whatsapp){
+  whatsLink.href='https://wa.me/'+s.whatsapp.replace(/\D/g,'');
+  whatsLink.classList.remove('hidden');
+ }else whatsLink.classList.add('hidden');
+
  const emailLink=document.getElementById('emailLink');
- if(email){emailLink.href='mailto:'+email;emailLink.classList.remove('hidden')}else emailLink.classList.add('hidden');
+ if(s.email){
+  emailLink.href='mailto:'+s.email;
+  emailLink.classList.remove('hidden');
+ }else emailLink.classList.add('hidden');
 }
+
+/* CARREGAMENTO PÚBLICO */
 
 async function loadPublic(){
  const [catRes,prodRes,serviceRes,settingsRes]=await Promise.all([
@@ -370,23 +458,49 @@ async function loadPublic(){
   db.from('repair_services').select('*').eq('active',true).order('created_at'),
   db.from('store_settings').select('*').limit(1).maybeSingle()
  ]);
- if(settingsRes.data){storeSettings=settingsRes.data;storeWhatsApp=String(settingsRes.data.whatsapp||'').replace(/\D/g,'')}
+
+ if(settingsRes.data){
+  storeSettings=settingsRes.data;
+  storeOwnerId=settingsRes.data.owner_id||null;
+  storeWhatsApp=String(settingsRes.data.whatsapp||'').replace(/\D/g,'');
+ }
+
+ if(settingsRes.error)console.error('Erro ao carregar configurações:',settingsRes.error);
  if(catRes.error||prodRes.error)console.error(catRes.error||prodRes.error);
- if(catRes.data&&catRes.data.length){categories=catRes.data;products=prodRes.data||[]}
- else{categories=demoCategories;products=demoProducts}
+
+ if(catRes.data&&catRes.data.length){
+  categories=catRes.data;
+  products=prodRes.data||[];
+ }else{
+  categories=demoCategories;
+  products=demoProducts;
+ }
+
  services=serviceRes.data||[];
- renderMenu();renderContact();
+
+ renderMenu();
+ renderContact();
+
  if(activePage==='repairs')renderServices();
+
  if(activePage==='category'&&activeCategory){
   const cat=categories.find(c=>String(c.id)===String(activeCategory));
   if(cat)renderCategory(cat);
  }
+
  if(activePage==='offers')renderOffers();
 }
 
+/* ASSISTÊNCIA TÉCNICA */
+
 function renderServices(){
  const grid=document.getElementById('serviceGrid');
- if(!services.length){grid.innerHTML='<div class="empty">Ainda não há serviços cadastrados. Em breve teremos novidades!</div>';return}
+
+ if(!services.length){
+  grid.innerHTML='<div class="empty">Ainda não há serviços cadastrados. Em breve teremos novidades!</div>';
+  return;
+ }
+
  grid.innerHTML=services.map(s=>`
   <article class="service-card">
    ${s.image_url?`<img src="${esc(s.image_url)}" alt="${esc(s.name)}" onerror="this.style.display='none'">`:''}
@@ -395,10 +509,14 @@ function renderServices(){
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.description||'Consulte as condições do serviço.')}</p>
     <strong>${Number(s.price)>0?money(s.price):'Consulte o valor'}</strong>
-    <div style="margin-top:15px"><button class="primary" onclick="requestService('${esc(s.name)}')">Solicitar este serviço</button></div>
+    <div style="margin-top:15px">
+     <button class="primary" onclick="requestService('${esc(s.name)}')">Solicitar este serviço</button>
+    </div>
    </div>
-  </article>`).join('');
+  </article>
+ `).join('');
 }
+
 function requestService(name){
  navigate('repairs');
  document.getElementById('problem').value='Tenho interesse no serviço: '+name+'. ';
@@ -406,53 +524,126 @@ function requestService(name){
  document.getElementById('customerName').focus();
 }
 
+/* SOLICITAÇÃO DO CLIENTE */
+
 document.getElementById('repairForm').addEventListener('submit',async e=>{
  e.preventDefault();
+
+ const form=e.target;
  const message=document.getElementById('repairMessage');
+ const button=form.querySelector('button[type="submit"]');
+
+ if(!storeOwnerId){
+  message.textContent='A loja ainda não está configurada para receber solicitações.';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Enviando...';
  message.textContent='Enviando solicitação...';
+
  const {error}=await db.from('repair_requests').insert({
-  owner_id:null,
+  owner_id:storeOwnerId,
   customer_name:document.getElementById('customerName').value.trim(),
   customer_phone:document.getElementById('customerPhone').value.trim(),
   device:document.getElementById('device').value.trim(),
   problem:document.getElementById('problem').value.trim(),
   status:'Pending'
  });
- if(error){message.textContent='Não foi possível enviar. Tente novamente.';console.error(error);return}
+
+ button.disabled=false;
+ button.textContent='Enviar solicitação';
+
+ if(error){
+  message.textContent='Não foi possível enviar. Tente novamente.';
+  console.error(error);
+  return;
+ }
+
  message.textContent='Solicitação enviada! A loja poderá entrar em contato.';
- e.target.reset();
+ form.reset();
 });
+
+/* LOGIN */
 
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const msg=document.getElementById('loginMessage');msg.textContent='Verificando acesso...';
+
+ const msg=document.getElementById('loginMessage');
+ msg.textContent='Verificando acesso...';
+
  const {data,error}=await db.auth.signInWithPassword({
   email:document.getElementById('loginEmail').value.trim(),
   password:document.getElementById('loginPassword').value
  });
- if(error){msg.textContent='E-mail ou senha incorretos.';return}
- currentUser=data.user;ownerId=data.user.id;
- const {data:settings,error:settingsError}=await db.from('store_settings').select('*').eq('owner_id',ownerId).maybeSingle();
- if(settingsError||!settings){
-  await db.auth.signOut();currentUser=null;ownerId=null;
-  msg.textContent='Esta conta ainda não está vinculada à loja SYSTEM.';return;
+
+ if(error){
+  msg.textContent='E-mail ou senha incorretos.';
+  return;
  }
+
+ currentUser=data.user;
+ ownerId=data.user.id;
+
+ const {data:settings,error:settingsError}=await db
+  .from('store_settings')
+  .select('*')
+  .eq('owner_id',ownerId)
+  .maybeSingle();
+
+ if(settingsError||!settings){
+  await db.auth.signOut();
+
+  currentUser=null;
+  ownerId=null;
+  storeOwnerId=null;
+
+  msg.textContent='Esta conta ainda não está vinculada à loja SYSTEM.';
+  return;
+ }
+
  storeSettings=settings;
+ storeOwnerId=settings.owner_id||ownerId;
+ storeWhatsApp=String(settings.whatsapp||'').replace(/\D/g,'');
+
  document.getElementById('loginBox').classList.add('hidden');
  document.getElementById('dashboard').classList.remove('hidden');
- await loadPublic();adminTab('settings',document.querySelector('.admin-tabs button'));
+
+ await loadPublic();
+ adminTab('settings',document.querySelector('.admin-tabs button'));
 });
+
+/* SAIR */
+
 async function logout(){
- await db.auth.signOut();currentUser=null;ownerId=null;
+ await db.auth.signOut();
+
+ currentUser=null;
+ ownerId=null;
+ storeOwnerId=null;
+
  document.getElementById('dashboard').classList.add('hidden');
  document.getElementById('loginBox').classList.remove('hidden');
  document.getElementById('loginMessage').textContent='Você saiu do painel.';
+ document.getElementById('loginForm').reset();
+
+ navigate('home');
 }
 
+/* ABAS ADMINISTRATIVAS */
+
 function adminTab(tab,button){
+ if(!currentUser||!ownerId){
+  alert('Faça login para acessar o painel administrativo.');
+  return;
+ }
+
  document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
+
  if(button)button.classList.add('active');
+
  const area=document.getElementById('adminContent');
+
  if(tab==='settings')renderSettingsAdmin(area);
  if(tab==='categories')renderCategoryAdmin(area);
  if(tab==='products')renderProductAdmin(area);
@@ -460,11 +651,15 @@ function adminTab(tab,button){
  if(tab==='requests')renderRequestsAdmin(area);
 }
 
+/* CONFIGURAÇÕES DA LOJA */
+
 function renderSettingsAdmin(area){
  const s=storeSettings||{};
+
  area.innerHTML=`
  <h3>Informações da loja</h3>
  <p class="section-desc">Tudo que você preencher aqui aparecerá na página Entrar em contato.</p>
+
  <form id="settingsForm">
   <div class="field"><label>Nome da loja</label><input id="settingName" value="${esc(s.store_name||'')}" placeholder="SYSTEM"></div>
   <div class="field"><label>Descrição</label><textarea id="settingDescription">${esc(s.description||'')}</textarea></div>
@@ -473,10 +668,17 @@ function renderSettingsAdmin(area){
   <div class="field"><label>WhatsApp com DDD</label><input id="settingWhats" value="${esc(s.whatsapp||'')}" placeholder="5599999999999"></div>
   <div class="field"><label>E-mail</label><input id="settingEmail" type="email" value="${esc(s.email||'')}"></div>
   <div class="field"><label>Horário de atendimento</label><textarea id="settingHours" placeholder="Segunda a sexta: 08h às 18h&#10;Sábado: 08h às 12h">${esc(s.opening_hours||'')}</textarea></div>
-  <button class="primary">Salvar informações da loja</button>
- </form>`;
+  <button class="primary" type="submit">Salvar informações da loja</button>
+ </form>
+ <div id="settingsMessage"></div>
+ `;
+
  document.getElementById('settingsForm').onsubmit=async e=>{
   e.preventDefault();
+
+  const msg=document.getElementById('settingsMessage');
+  msg.textContent='Salvando informações...';
+
   const values={
    owner_id:ownerId,
    store_name:document.getElementById('settingName').value.trim(),
@@ -487,929 +689,543 @@ function renderSettingsAdmin(area){
    email:document.getElementById('settingEmail').value.trim(),
    opening_hours:document.getElementById('settingHours').value.trim()
   };
-  const {data,error}=await db.from('store_settings').update(values).eq('owner_id',ownerId).select().maybeSingle();
-  if(error){alert('Não foi possível salvar: '+error.message);return}
-  if(!data){alert('Nenhuma configuração foi atualizada. Confira se existe o registro da loja.');return}
-  storeSettings=data;storeWhatsApp=String(data.whatsapp||'').replace(/\D/g,'');
-  renderContact();alert('Informações da loja atualizadas!');
+
+  const {data,error}=await db.from('store_settings')
+   .update(values)
+   .eq('owner_id',ownerId)
+   .select()
+   .maybeSingle();
+
+  if(error){
+   msg.textContent='Não foi possível salvar: '+error.message;
+   return;
+  }
+
+  if(!data){
+   msg.textContent='Nenhuma configuração foi atualizada. Confira se existe o registro da loja.';
+   return;
+  }
+
+  storeSettings=data;
+  storeOwnerId=data.owner_id||ownerId;
+  storeWhatsApp=String(data.whatsapp||'').replace(/\D/g,'');
+
+  renderContact();
+  msg.textContent='Informações da loja atualizadas com sucesso!';
  };
 }
+
+/* CATEGORIAS */
 
 function renderCategoryAdmin(area){
  area.innerHTML=`
  <h3>Cadastrar categoria</h3>
+
  <form id="categoryForm">
   <div class="field"><label>Nome da categoria</label><input id="catName" required placeholder="Ex.: Celulares"></div>
   <div class="field"><label>Descrição</label><input id="catDescription" placeholder="Descrição da categoria"></div>
-  <button class="primary">Adicionar categoria</button>
+  <button class="primary" type="submit">Adicionar categoria</button>
  </form>
+
  <h3 style="margin-top:25px">Categorias cadastradas</h3>
- <div class="admin-list" id="categoryList"></div>`;
+ <div class="admin-list" id="categoryList"></div>
+ `;
+
  document.getElementById('categoryForm').onsubmit=async e=>{
   e.preventDefault();
+
   const {error}=await db.from('categories').insert({
-   owner_id:ownerId,name:document.getElementById('catName').value.trim(),
-   description:document.getElementById('catDescription').value.trim(),active:true
-  });
-  if(error){alert('Erro ao cadastrar categoria: '+error.message);return}
-  await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
- };
- document.getElementById('categoryList').innerHTML=categories.filter(c=>!String(c.id).startsWith('demo-')).map(c=>`
-  <div class="admin-row">
-   <div><strong>${esc(c.name)}</strong><small>${esc(c.description||'')}</small></div>
-   <div class="actions">
-    <button class="secondary" onclick="editCategory('${esc(c.id)}')">Editar</button>
-    <button class="danger" onclick="deleteCategory('${esc(c.id)}')">Excluir</button>
-   </div>
-  </div>`).join('')||'<div class="empty">Nenhuma categoria cadastrada.</div>';
-}
-async function editCategory(id){
- const c=categories.find(x=>String(x.id)===String(id));if(!c)return;
- const name=prompt('Nome da categoria:',c.name);if(name===null)return;
- const description=prompt('Descrição:',c.description||'');if(description===null)return;
- const {error}=await db.from('categories').update({name:name.trim(),description:description.trim()}).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar: '+error.message);return}
- await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
-}
-async function deleteCategory(id){
- if(!confirm('Excluir esta categoria?'))return;
- const {error}=await db.from('categories').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Não foi possível excluir: '+error.message);return}
- await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
-}
-
-function renderProductAdmin(area){
- const realCategories=categories.filter(c=>!String(c.id).startsWith('demo-'));
- area.innerHTML=`
- <h3>Cadastrar produto</h3>
- <form id="productForm">
-  <div class="field"><label>Nome do produto</label><input id="prodName" required></div>
-  <div class="field"><label>Categoria</label><select id="prodCategory" required><option value="">Selecione</option>${realCategories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
-  <div class="field"><label>Descrição</label><textarea id="prodDescription"></textarea></div>
-  <div class="field"><label>Preço (R$)</label><input id="prodPrice" type="number" min="0" step="0.01" required></div>
-  <div class="field"><label>Estoque</label><input id="prodStock" type="number" min="0" value="0"></div>
-  <div class="field"><label>Foto do produto</label><input id="prodImage" type="file" accept="image/*"></div>
-  <div class="field"><label><input id="prodFeatured" type="checkbox" style="width:auto"> Destacar em Ofertas</label></div>
-  <button class="primary">Salvar produto</button>
- </form>
- <h3 style="margin-top:25px">Produtos cadastrados</h3>
- <div class="admin-list" id="productList"></div>`;
- document.getElementById('productForm').onsubmit=saveProduct;
- document.getElementById('productList').innerHTML=products.filter(p=>!String(p.id).startsWith('d')).map(p=>`
-  <div class="admin-row">
-   <div><strong>${esc(p.name)}</strong><small>${money(p.price)} · Estoque: ${esc(p.stock??0)}</small></div>
-   <div class="actions"><button class="secondary" onclick="editProduct('${esc(p.id)}')">Editar</button><button class="danger" onclick="deleteProduct('${esc(p.id)}')">Excluir</button></div>
-  </div>`).join('')||'<div class="empty">Nenhum produto cadastrado.</div>';
-}
-async function uploadImage(file){
- if(!file)return null;
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
- const path=ownerId+'/'+Date.now()+'-'+safeName;
- const {error}=await db.storage.from(BUCKET).upload(path,file);
- if(error)throw error;
- return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-}
-async function saveProduct(e){
- e.preventDefault();
- let imageUrl=null;
- try{imageUrl=await uploadImage(document.getElementById('prodImage').files[0])}
- catch(err){alert('Erro ao enviar foto: '+err.message);return}
- const {error}=await db.from('products').insert({
-  owner_id:ownerId,category_id:document.getElementById('prodCategory').value,
-  name:document.getElementById('prodName').value.trim(),
-  description:document.getElementById('prodDescription').value.trim(),
-  price:Number(document.getElementById('prodPrice').value),
-  stock:Number(document.getElementById('prodStock').value||0),
-  image_url:imageUrl,active:true,featured:document.getElementById('prodFeatured').checked
- });
- if(error){alert('Erro ao salvar produto: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
-}
-async function editProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- const name=prompt('Nome do produto:',p.name);if(name===null)return;
- const description=prompt('Descrição:',p.description||'');if(description===null)return;
- const price=prompt('Preço:',p.price);if(price===null)return;
- const stock=prompt('Estoque:',p.stock??0);if(stock===null)return;
- const cat=categories.filter(c=>!String(c.id).startsWith('demo-'));
- const categoryNames=cat.map(c=>c.name).join(', ');
- const categoryName=prompt('Digite o nome exato da categoria ('+categoryNames+'):',cat.find(c=>String(c.id)===String(p.category_id))?.name||'');
- if(categoryName===null)return;
- const selected=cat.find(c=>c.name.toLowerCase()===categoryName.trim().toLowerCase());
- if(!selected){alert('Categoria não encontrada.');return}
- const featured=confirm('Deseja destacar este produto em Ofertas?');
- const {error}=await db.from('products').update({
-  name:name.trim(),description:description.trim(),price:Number(price),stock:Number(stock),
-  category_id:selected.id,featured
- }).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
-}
-async function deleteProduct(id){
- if(!confirm('Excluir este produto?'))return;
- const {error}=await db.from('products').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao excluir: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
-}
-
-function renderServiceAdmin(area){
- area.innerHTML=`
- <h3>Cadastrar serviço</h3>
- <form id="serviceForm">
-  <div class="field"><label>Nome do serviço</label><input id="serviceName" required placeholder="Ex.: Troca de tela"></div>
-  <div class="field"><label>Descrição</label><textarea id="serviceDescription"></textarea></div>
-  <div class="field"><label>Preço (opcional)</label><input id="servicePrice" type="number" min="0" step="0.01"></div>
-  <div class="field"><label>Foto do serviço</label><input id="serviceImage" type="file" accept="image/*"></div>
-  <button class="primary">Adicionar serviço</button>
- </form>
- <h3 style="margin-top:25px">Serviços cadastrados</h3>
- <div class="admin-list" id="serviceList"></div>`;
- document.getElementById('serviceForm').onsubmit=async e=>{
-  e.preventDefault();
-  let imageUrl=null;
-  try{imageUrl=await uploadImage(document.getElementById('serviceImage').files[0])}
-  catch(err){alert('Erro ao enviar foto: '+err.message);return}
-  const {error}=await db.from('repair_services').insert({
-   owner_id:ownerId,name:document.getElementById('serviceName').value.trim(),
-   description:document.getElementById('serviceDescription').value.trim(),
-   price:Number(document.getElementById('servicePrice').value||0),
-   image_url:imageUrl,active:true
-  });
-  if(error){alert('Erro ao cadastrar: '+error.message);return}
-  await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
- };
- renderServiceList();
-}
-function renderServiceList(){
- const list=document.getElementById('serviceList');if(!list)return;
- list.innerHTML=services.map(s=>`
-  <div class="admin-row">
-   <div><strong>${esc(s.name)}</strong><small>${esc(s.description||'')} · ${Number(s.price)>0?money(s.price):'A combinar'}</small></div>
-   <div class="actions"><button class="secondary" onclick="editService('${esc(s.id)}')">Editar</button><button class="danger" onclick="deleteService('${esc(s.id)}')">Excluir</button></div>
-  </div>`).join('')||'<div class="empty">Nenhum serviço cadastrado.</div>';
-}
-async function editService(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const name=prompt('Nome do serviço:',s.name);if(name===null)return;
- const description=prompt('Descrição:',s.description||'');if(description===null)return;
- const price=prompt('Preço:',s.price||0);if(price===null)return;
- const {error}=await db.from('repair_services').update({
-  name:name.trim(),description:description.trim(),price:Number(price)
- }).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar serviço: '+error.message);return}
- await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
-}
-async function deleteService(id){
- if(!confirm('Excluir este serviço?'))return;
- const {error}=await db.from('repair_services').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao excluir: '+error.message);return}
- await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
-}
-
-async function renderRequestsAdmin(area){
- area.innerHTML='<h3>Solicitações de assistência</h3><div class="admin-list" id="requestList">Carregando...</div>';
- const {data,error}=await db.from('repair_requests').select('*').order('created_at',{ascending:false});
- const list=document.getElementById('requestList');
- if(error){list.innerHTML='<div class="empty">Não foi possível carregar as solicitações: '+esc(error.message)+'</div>';return}
- if(!data||!data.length){list.innerHTML='<div class="empty">Nenhuma solicitação recebida.</div>';return}
- list.innerHTML=data.map(r=>{
-  const completed=String(r.status).toLowerCase()==='concluída'||String(r.status).toLowerCase()==='concluida';
-  return `<div class="admin-row ${completed?'request-completed':''}">
-   <div>
-    <strong>${esc(r.customer_name)} — ${esc(r.device)}</strong>
-    <small>WhatsApp: ${esc(r.customer_phone)}</small>
-    <small>Problema: ${esc(r.problem)}</small>
-    <span class="request-status">${completed?'✓ CONCLUÍDA':'● PENDENTE'}</span>
-   </div>
-   <div class="actions">
-    ${completed?'<button class="success" disabled>Concluída</button>':`<button class="success" onclick="updateRequest('${esc(r.id)}')">Marcar concluída</button>`}
-    <button class="danger" onclick="deleteRequest('${esc(r.id)}')">Excluir</button>
-   </div>
-  </div>`;
- }).join('');
-}
-async function updateRequest(id){
- if(!currentUser||!ownerId){alert('Apenas o administrador pode fazer isso.');return}
- const {error}=await db.from('repair_requests').update({status:'Concluída'}).eq('id',id);
- if(error){alert('Não foi possível atualizar: '+error.message);return}
- adminTab('requests',document.querySelectorAll('.admin-tabs button')[4]);
-}
-async function deleteRequest(id){
- if(!currentUser||!ownerId){alert('Apenas o administrador pode excluir solicitações.');return}
- if(!confirm('Tem certeza que deseja excluir esta solicitação?'))return;
- const {error}=await db.from('repair_requests').delete().eq('id',id);
- if(error){alert('Não foi possível excluir: '+error.message);return}
- adminTab('requests',document.querySelectorAll('.admin-tabs button')[4]);
-}
-
-loadPublic();
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYSTEM | Tecnologia</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{
- --bg:#080b10;--panel:#101722;--panel2:#172333;
- --blue:#1680ff;--blue2:#0c5dcc;--white:#f5f7fb;
- --muted:#91a0b4;--red:#ed3434;--line:#263448;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{height:75px;background:#0b1018;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.topbar{height:100%;max-width:1250px;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--blue)}
-.menu-btn{width:45px;height:43px;border:1px solid var(--line);border-radius:10px;background:#131e2b;color:white;font-size:25px}
-.menu-btn:hover{background:var(--blue)}
-.drawer-overlay{position:fixed;inset:0;background:#000b;z-index:30;opacity:0;visibility:hidden;transition:.25s}
-.drawer-overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:31;top:0;right:0;width:min(330px,85vw);height:100%;background:#0d141e;border-left:1px solid var(--line);padding:22px;transform:translateX(100%);transition:.25s;overflow-y:auto}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.close-btn{background:#1a2635;color:white;border:0;border-radius:8px;width:38px;height:38px;font-size:22px}
-.drawer-label{font-size:10px;letter-spacing:2px;color:#75869b;font-weight:800;margin:18px 0 10px}
-.drawer-link{width:100%;display:flex;align-items:center;gap:13px;padding:13px 12px;border:0;border-radius:9px;background:transparent;color:#dce5f1;text-align:left;font-weight:600;margin:3px 0}
-.drawer-link .ico{width:23px;text-align:center;color:var(--blue);font-size:18px}
-.drawer-link:hover,.drawer-link.active{background:#17283d;color:white}
-.drawer-link.admin{background:#ed3434;color:white;margin-bottom:15px}
-.drawer-link.admin .ico{color:white}
-main{max-width:1200px;margin:auto;padding:30px 20px 70px;min-height:75vh}
-.page{animation:appear .2s ease}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.hero{min-height:390px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 80% 30%,#123b69 0%,transparent 42%),linear-gradient(130deg,#101a28,#080d15 65%);display:flex;align-items:center;padding:clamp(25px,6vw,65px);overflow:hidden}
-.hero-content{max-width:600px}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
-.hero h1{font-size:clamp(35px,6vw,62px);line-height:1.06;margin:16px 0}
-.hero h1 span{color:var(--blue)}
-.hero p{color:#a5b3c5;line-height:1.8;max-width:470px}
-.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:700}
-.primary:hover{background:var(--blue2)}
-.secondary{background:#1b293a;color:white;border:1px solid var(--line);border-radius:9px;padding:10px 14px}
-.section-head{margin-bottom:24px}
-.section-head h1{font-size:32px;margin:7px 0}
-.section-desc{font-size:14px;color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:17px}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
-.product:hover{transform:translateY(-4px);border-color:var(--blue)}
-.product img{width:100%;height:260px;object-fit:contain;background:#080b10;padding:10px}
-.product-info{padding:16px}
-.product-info h3{margin:0 0 8px;font-size:16px}
-.product-info p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
-.price{font-size:20px;font-weight:800;margin:14px 0}
-.empty{background:var(--panel);border:1px dashed #34465d;padding:35px 20px;text-align:center;border-radius:14px;color:var(--muted);grid-column:1/-1}
-.service-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.service-card img{width:100%;height:220px;object-fit:contain;background:#080b10;padding:12px}
-.service-info{padding:20px}
-.service-info h3{margin:0 0 10px}
-.service-info p{color:var(--muted);line-height:1.6}
-.form-box{max-width:650px;background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:15px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.field label{font-size:13px;color:#cbd6e4;font-weight:700}
-.field input,.field textarea,.field select{width:100%;background:#080e17;border:1px solid var(--line);border-radius:9px;padding:12px;color:white;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
-.field textarea{min-height:90px;resize:vertical}
-.admin-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.admin-tabs button{background:#1a2635;border:1px solid var(--line);color:white;border-radius:8px;padding:9px 13px}
-.admin-tabs button.active{background:var(--blue)}
-.admin-content{border-top:1px solid var(--line);padding-top:20px}
-.admin-list{display:grid;gap:10px;margin-top:15px}
-.admin-row{background:#0b121c;border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.admin-row small{display:block;color:var(--muted);margin-top:4px}
-.admin-row.request-completed{border-color:#16894b;background:#0c241a}
-.request-status{font-size:11px;font-weight:800;color:#ffbd60;margin-top:8px;display:inline-block}
-.request-completed .request-status{color:#4ade80}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.danger{background:#572127;border:1px solid #87303b;color:white;border-radius:8px;padding:8px 11px}
-.success{background:#14532d;border:1px solid #16894b;color:#bbf7d0;border-radius:8px;padding:8px 11px}
-.notice{padding:12px;border-radius:9px;background:#102c4c;color:#b9dcff;margin:12px 0;font-size:13px}
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.contact-card .contact-icon{font-size:25px;margin-bottom:12px}
-.contact-card h3{margin:0 0 8px}
-.contact-card p{color:var(--muted);line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
-.contact-card a{color:#72b5ff;text-decoration:none}
-footer{border-top:1px solid var(--line);padding:27px 20px;text-align:center;color:var(--muted);font-size:12px}
-footer strong{color:white}
-@media(max-width:600px){
- main{padding:20px 15px 50px}
- .hero{min-height:350px}
- .hero h1{font-size:39px}
- .admin-panel{padding:15px}
- .admin-row{align-items:flex-start;flex-direction:column}
- .product img{height:240px}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="topbar">
-  <div class="logo">SYS<span>TEM</span></div>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
- </div>
-</header>
-
-<div class="drawer-overlay" id="overlay" onclick="closeMenu()"></div>
-
-<aside class="drawer" id="drawer">
- <div class="drawer-head">
-  <div class="logo">SYS<span>TEM</span></div>
-  <button class="close-btn" onclick="closeMenu()">×</button>
- </div>
- <div class="drawer-label">PAINEL</div>
- <button class="drawer-link admin" data-page="admin" onclick="navigate('admin')"><span class="ico">⚙</span> ADMIN</button>
- <div class="drawer-label">NAVEGAÇÃO</div>
- <button class="drawer-link active" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span> Início</button>
- <button class="drawer-link" data-page="contact" onclick="navigate('contact')"><span class="ico">☎</span> Entrar em contato</button>
- <div class="drawer-label">CATEGORIAS</div>
- <div id="categoryMenu"></div>
- <button class="drawer-link" data-page="repairs" onclick="navigate('repairs')"><span class="ico">🔧</span> Assistência Técnica</button>
- <button class="drawer-link" data-page="offers" onclick="navigate('offers')"><span class="ico">％</span> Ofertas</button>
-</aside>
-
-<main>
- <section id="homePage" class="page">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">BEM-VINDO À SYSTEM</div>
-    <h1>Tecnologia do seu <span>jeito.</span></h1>
-    <p>Descubra novidades, encontre seus acessórios favoritos e conheça nossas soluções em tecnologia.</p>
-    <button class="primary" onclick="navigate('category',categories[0]?.id)">Explorar loja</button>
-   </div>
-  </div>
- </section>
-
- <section id="categoryPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">EXPLORE A SYSTEM</div>
-   <h1 id="categoryTitle">Produtos</h1>
-   <div class="section-desc" id="categoryDescription"></div>
-  </div>
-  <div class="grid" id="productGrid"></div>
- </section>
-
- <section id="contactPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">FALE COM A SYSTEM</div>
-   <h1>Entrar em contato</h1>
-   <div class="section-desc">Confira nossos canais de atendimento e venha conhecer nossa loja.</div>
-  </div>
-  <div class="contact-grid">
-   <div class="contact-card"><div class="contact-icon">📍</div><h3>Endereço</h3><p id="contactAddress">Endereço não informado.</p><a id="mapLink" href="#" target="_blank" class="hidden">Ver localização no mapa</a></div>
-   <div class="contact-card"><div class="contact-icon">☎</div><h3>Telefone</h3><p id="contactPhone">Telefone não informado.</p><a id="phoneLink" href="#" class="hidden">Ligar para a loja</a></div>
-   <div class="contact-card"><div class="contact-icon">💬</div><h3>WhatsApp</h3><p id="contactWhatsApp">WhatsApp não informado.</p><a id="whatsLink" href="#" target="_blank" class="hidden">Conversar pelo WhatsApp</a></div>
-   <div class="contact-card"><div class="contact-icon">✉</div><h3>E-mail</h3><p id="contactEmail">E-mail não informado.</p><a id="emailLink" href="#" class="hidden">Enviar e-mail</a></div>
-   <div class="contact-card"><div class="contact-icon">🕒</div><h3>Horário de atendimento</h3><p id="contactHours">Horários não informados.</p></div>
-  </div>
- </section>
-
- <section id="repairsPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">CUIDAMOS DO SEU APARELHO</div>
-   <h1>Assistência Técnica</h1>
-   <div class="section-desc">Conheça nossos serviços e solicite um atendimento.</div>
-  </div>
-  <div class="grid" id="serviceGrid"></div>
-  <div style="height:25px"></div>
-  <div class="form-box" id="repairFormBox">
-   <h3>Solicitar atendimento</h3>
-   <form id="repairForm">
-    <div class="field"><label>Seu nome</label><input id="customerName" required></div>
-    <div class="field"><label>WhatsApp</label><input id="customerPhone" required></div>
-    <div class="field"><label>Modelo do aparelho</label><input id="device" required></div>
-    <div class="field"><label>Serviço ou problema</label><textarea id="problem" required></textarea></div>
-    <button class="primary">Enviar solicitação</button>
-   </form>
-   <div id="repairMessage"></div>
-  </div>
- </section>
-
- <section id="offersPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">SELEÇÃO ESPECIAL</div>
-   <h1>Ofertas</h1>
-   <div class="section-desc">Produtos selecionados e oportunidades especiais.</div>
-  </div>
-  <div class="grid" id="offersGrid"></div>
- </section>
-
- <section id="adminPage" class="page hidden">
-  <div class="section-head">
-   <div class="eyebrow">ÁREA RESTRITA</div>
-   <h1>Painel administrativo</h1>
-   <div class="section-desc">Gerencie os produtos e as informações da SYSTEM.</div>
-  </div>
-  <div id="loginBox" class="form-box">
-   <h3>Entrar no painel</h3>
-   <form id="loginForm">
-    <div class="field"><label>E-mail</label><input id="loginEmail" type="email" required></div>
-    <div class="field"><label>Senha</label><input id="loginPassword" type="password" required></div>
-    <button class="primary">Entrar</button>
-   </form>
-   <div id="loginMessage"></div>
-  </div>
-
-  <div id="dashboard" class="admin-panel hidden">
-   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-    <div><h2>Gerenciar loja</h2><div class="section-desc">Painel da SYSTEM</div></div>
-    <button class="secondary" onclick="logout()">Sair</button>
-   </div>
-   <div class="admin-tabs">
-    <button class="active" onclick="adminTab('settings',this)">Loja e contato</button>
-    <button onclick="adminTab('categories',this)">Categorias</button>
-    <button onclick="adminTab('products',this)">Produtos</button>
-    <button onclick="adminTab('services',this)">Serviços</button>
-    <button onclick="adminTab('requests',this)">Solicitações</button>
-   </div>
-   <div class="admin-content" id="adminContent"></div>
-  </div>
- </section>
-</main>
-
-<footer>
- <strong>SYSTEM</strong> — Tecnologia, inovação e confiança.
- <div style="margin-top:8px">Site demonstrativo</div>
-</footer>
-
-<script>
-const SUPABASE_URL='https://ululugizqkjpefsuxmha.supabase.co';
-const SUPABASE_KEY='sb_publishable_3TusuJMyF9un9izsh97zxg_2IRUDa9j';
-const BUCKET='system-fotos';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null,ownerId=null;
-let categories=[],products=[],services=[],storeSettings={};
-let activePage='home',activeCategory=null;
-let storeWhatsApp='';
-
-const demoCategories=[
- {id:'demo-celulares',name:'Celulares',description:'Smartphones e tecnologia'},
- {id:'demo-acessorios',name:'Acessórios',description:'Tudo para seu aparelho'},
- {id:'demo-smartwatch',name:'Smartwatches',description:'Tecnologia no seu pulso'},
- {id:'demo-audio',name:'Áudio e Som',description:'Som para todos os momentos'},
- {id:'demo-carregadores',name:'Carregadores',description:'Energia para acompanhar você'},
- {id:'demo-protecao',name:'Capinhas e Proteção',description:'Proteção e estilo'}
-];
-const demoProducts=[
- {id:'d1',category_id:'demo-celulares',name:'Smartphone Pro',description:'Desempenho e tecnologia para o dia a dia.',price:1899,image_url:'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700'},
- {id:'d2',category_id:'demo-celulares',name:'Smartphone Plus',description:'Tela ampla e ótima experiência.',price:1499,image_url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700'},
- {id:'d3',category_id:'demo-acessorios',name:'Fone Bluetooth',description:'Liberdade para ouvir suas músicas.',price:129,image_url:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700'},
- {id:'d4',category_id:'demo-acessorios',name:'Capa Premium',description:'Proteção com acabamento moderno.',price:49,image_url:'https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?w=700'},
- {id:'d5',category_id:'demo-smartwatch',name:'Smartwatch Sport',description:'Praticidade e conectividade.',price:249,image_url:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700'},
- {id:'d6',category_id:'demo-audio',name:'Caixa Bluetooth',description:'Som para acompanhar seus momentos.',price:199,image_url:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700'},
- {id:'d7',category_id:'demo-carregadores',name:'Carregador Turbo',description:'Carregamento rápido e prático.',price:69,image_url:'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=700'},
- {id:'d8',category_id:'demo-protecao',name:'Película Premium',description:'Proteção para a tela do aparelho.',price:29,image_url:'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700'}
-];
-
-function esc(v=''){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function money(v){
- return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-}
-function toggleMenu(){
- document.getElementById('drawer').classList.toggle('open');
- document.getElementById('overlay').classList.toggle('open');
-}
-function closeMenu(){
- document.getElementById('drawer').classList.remove('open');
- document.getElementById('overlay').classList.remove('open');
-}
-function showPage(id){
- ['homePage','categoryPage','contactPage','repairsPage','offersPage','adminPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
-}
-function navigate(page,value){
- closeMenu();activePage=page;
- document.querySelectorAll('.drawer-link').forEach(b=>b.classList.remove('active'));
- if(page==='home'){
-  showPage('homePage');document.querySelector('[data-page="home"]').classList.add('active');
- }
- if(page==='contact'){
-  showPage('contactPage');document.querySelector('[data-page="contact"]').classList.add('active');renderContact();
- }
- if(page==='category'){
-  activeCategory=value;
-  const cat=categories.find(c=>String(c.id)===String(value)||c.name===value);
-  if(!cat)return;
-  showPage('categoryPage');renderCategory(cat);
-  document.querySelectorAll('[data-category]').forEach(b=>{if(b.dataset.category===String(cat.id))b.classList.add('active')});
- }
- if(page==='repairs'){
-  showPage('repairsPage');document.querySelector('[data-page="repairs"]').classList.add('active');renderServices();
- }
- if(page==='offers'){
-  showPage('offersPage');document.querySelector('[data-page="offers"]').classList.add('active');renderOffers();
- }
- if(page==='admin'){
-  showPage('adminPage');document.querySelector('[data-page="admin"]').classList.add('active');
-  if(currentUser){document.getElementById('loginBox').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden')}
- }
-}
-function renderMenu(){
- document.getElementById('categoryMenu').innerHTML=categories.map(c=>`
-  <button class="drawer-link" data-category="${esc(c.id)}" onclick="navigate('category','${esc(c.id)}')">
-   <span class="ico">▣</span>${esc(c.name)}
-  </button>`).join('');
-}
-function renderCategory(cat){
- document.getElementById('categoryTitle').textContent=cat.name;
- document.getElementById('categoryDescription').textContent=cat.description||'Confira os produtos desta categoria.';
- const list=products.filter(p=>String(p.category_id)===String(cat.id));
- document.getElementById('productGrid').innerHTML=list.length?list.map(productCard).join():'<div class="empty">Ainda não há produtos nesta categoria.</div>';
-}
-function productCard(p){
- return `<article class="product">
-  <img src="${esc(p.image_url||'https://placehold.co/600x400/101722/1680ff?text=SYSTEM')}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x400/101722/1680ff?text=SYSTEM'">
-  <div class="product-info">
-   <h3>${esc(p.name)}</h3>
-   <p>${esc(p.description||'Produto disponível na SYSTEM.')}</p>
-   <div class="price">${money(p.price)}</div>
-   <button class="primary" onclick="contactProduct('${esc(p.name)}')">Tenho interesse</button>
-  </div>
- </article>`;
-}
-function renderOffers(){
- const list=products.filter(p=>p.featured===true);
- document.getElementById('offersGrid').innerHTML=list.length?list.map(productCard).join():'<div class="empty">Em breve teremos ofertas especiais por aqui.</div>';
-}
-function contactProduct(name){
- const message=encodeURIComponent('Olá! Tenho interesse no produto '+name+'.');
- if(storeWhatsApp)window.open('https://wa.me/'+storeWhatsApp+'?text='+message,'_blank');
- else alert('Entre em contato com a loja para consultar este produto.');
-}
-function renderContact(){
- const s=storeSettings||{};
- const address=s.address||'Endereço não informado.';
- const phone=s.phone||'';
- const whats=s.whatsapp||'';
- const email=s.email||'';
- document.getElementById('contactAddress').textContent=address;
- document.getElementById('contactPhone').textContent=phone||'Telefone não informado.';
- document.getElementById('contactWhatsApp').textContent=whats||'WhatsApp não informado.';
- document.getElementById('contactEmail').textContent=email||'E-mail não informado.';
- document.getElementById('contactHours').textContent=s.opening_hours||'Horários não informados.';
- const map=document.getElementById('mapLink');
- if(s.address){map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address);map.classList.remove('hidden')}else map.classList.add('hidden');
- const phoneLink=document.getElementById('phoneLink');
- if(phone){phoneLink.href='tel:'+phone.replace(/[^\d+]/g,'');phoneLink.classList.remove('hidden')}else phoneLink.classList.add('hidden');
- const whatsLink=document.getElementById('whatsLink');
- if(whats){whatsLink.href='https://wa.me/'+whats.replace(/\D/g,'');whatsLink.classList.remove('hidden')}else whatsLink.classList.add('hidden');
- const emailLink=document.getElementById('emailLink');
- if(email){emailLink.href='mailto:'+email;emailLink.classList.remove('hidden')}else emailLink.classList.add('hidden');
-}
-
-async function loadPublic(){
- const [catRes,prodRes,serviceRes,settingsRes]=await Promise.all([
-  db.from('categories').select('*').eq('active',true).order('created_at'),
-  db.from('products').select('*').eq('active',true).order('created_at',{ascending:false}),
-  db.from('repair_services').select('*').eq('active',true).order('created_at'),
-  db.from('store_settings').select('*').limit(1).maybeSingle()
- ]);
- if(settingsRes.data){storeSettings=settingsRes.data;storeWhatsApp=String(settingsRes.data.whatsapp||'').replace(/\D/g,'')}
- if(catRes.error||prodRes.error)console.error(catRes.error||prodRes.error);
- if(catRes.data&&catRes.data.length){categories=catRes.data;products=prodRes.data||[]}
- else{categories=demoCategories;products=demoProducts}
- services=serviceRes.data||[];
- renderMenu();renderContact();
- if(activePage==='repairs')renderServices();
- if(activePage==='category'&&activeCategory){
-  const cat=categories.find(c=>String(c.id)===String(activeCategory));
-  if(cat)renderCategory(cat);
- }
- if(activePage==='offers')renderOffers();
-}
-
-function renderServices(){
- const grid=document.getElementById('serviceGrid');
- if(!services.length){grid.innerHTML='<div class="empty">Ainda não há serviços cadastrados. Em breve teremos novidades!</div>';return}
- grid.innerHTML=services.map(s=>`
-  <article class="service-card">
-   ${s.image_url?`<img src="${esc(s.image_url)}" alt="${esc(s.name)}" onerror="this.style.display='none'">`:''}
-   <div class="service-info">
-    <div class="eyebrow">ASSISTÊNCIA SYSTEM</div>
-    <h3>${esc(s.name)}</h3>
-    <p>${esc(s.description||'Consulte as condições do serviço.')}</p>
-    <strong>${Number(s.price)>0?money(s.price):'Consulte o valor'}</strong>
-    <div style="margin-top:15px"><button class="primary" onclick="requestService('${esc(s.name)}')">Solicitar este serviço</button></div>
-   </div>
-  </article>`).join('');
-}
-function requestService(name){
- navigate('repairs');
- document.getElementById('problem').value='Tenho interesse no serviço: '+name+'. ';
- document.getElementById('repairFormBox').scrollIntoView({behavior:'smooth'});
- document.getElementById('customerName').focus();
-}
-
-document.getElementById('repairForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const message=document.getElementById('repairMessage');
- message.textContent='Enviando solicitação...';
- const {error}=await db.from('repair_requests').insert({
-  owner_id:null,
-  customer_name:document.getElementById('customerName').value.trim(),
-  customer_phone:document.getElementById('customerPhone').value.trim(),
-  device:document.getElementById('device').value.trim(),
-  problem:document.getElementById('problem').value.trim(),
-  status:'Pending'
- });
- if(error){message.textContent='Não foi possível enviar. Tente novamente.';console.error(error);return}
- message.textContent='Solicitação enviada! A loja poderá entrar em contato.';
- e.target.reset();
-});
-
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const msg=document.getElementById('loginMessage');msg.textContent='Verificando acesso...';
- const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById('loginEmail').value.trim(),
-  password:document.getElementById('loginPassword').value
- });
- if(error){msg.textContent='E-mail ou senha incorretos.';return}
- currentUser=data.user;ownerId=data.user.id;
- const {data:settings,error:settingsError}=await db.from('store_settings').select('*').eq('owner_id',ownerId).maybeSingle();
- if(settingsError||!settings){
-  await db.auth.signOut();currentUser=null;ownerId=null;
-  msg.textContent='Esta conta ainda não está vinculada à loja SYSTEM.';return;
- }
- storeSettings=settings;
- document.getElementById('loginBox').classList.add('hidden');
- document.getElementById('dashboard').classList.remove('hidden');
- await loadPublic();adminTab('settings',document.querySelector('.admin-tabs button'));
-});
-async function logout(){
- await db.auth.signOut();currentUser=null;ownerId=null;
- document.getElementById('dashboard').classList.add('hidden');
- document.getElementById('loginBox').classList.remove('hidden');
- document.getElementById('loginMessage').textContent='Você saiu do painel.';
-}
-
-function adminTab(tab,button){
- document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- const area=document.getElementById('adminContent');
- if(tab==='settings')renderSettingsAdmin(area);
- if(tab==='categories')renderCategoryAdmin(area);
- if(tab==='products')renderProductAdmin(area);
- if(tab==='services')renderServiceAdmin(area);
- if(tab==='requests')renderRequestsAdmin(area);
-}
-
-function renderSettingsAdmin(area){
- const s=storeSettings||{};
- area.innerHTML=`
- <h3>Informações da loja</h3>
- <p class="section-desc">Tudo que você preencher aqui aparecerá na página Entrar em contato.</p>
- <form id="settingsForm">
-  <div class="field"><label>Nome da loja</label><input id="settingName" value="${esc(s.store_name||'')}" placeholder="SYSTEM"></div>
-  <div class="field"><label>Descrição</label><textarea id="settingDescription">${esc(s.description||'')}</textarea></div>
-  <div class="field"><label>Endereço completo</label><input id="settingAddress" value="${esc(s.address||'')}" placeholder="Rua, número, bairro, cidade e estado"></div>
-  <div class="field"><label>Telefone</label><input id="settingPhone" value="${esc(s.phone||'')}" placeholder="(00) 00000-0000"></div>
-  <div class="field"><label>WhatsApp com DDD</label><input id="settingWhats" value="${esc(s.whatsapp||'')}" placeholder="5599999999999"></div>
-  <div class="field"><label>E-mail</label><input id="settingEmail" type="email" value="${esc(s.email||'')}"></div>
-  <div class="field"><label>Horário de atendimento</label><textarea id="settingHours" placeholder="Segunda a sexta: 08h às 18h&#10;Sábado: 08h às 12h">${esc(s.opening_hours||'')}</textarea></div>
-  <button class="primary">Salvar informações da loja</button>
- </form>`;
- document.getElementById('settingsForm').onsubmit=async e=>{
-  e.preventDefault();
-  const values={
    owner_id:ownerId,
-   store_name:document.getElementById('settingName').value.trim(),
-   description:document.getElementById('settingDescription').value.trim(),
-   address:document.getElementById('settingAddress').value.trim(),
-   phone:document.getElementById('settingPhone').value.trim(),
-   whatsapp:document.getElementById('settingWhats').value.trim(),
-   email:document.getElementById('settingEmail').value.trim(),
-   opening_hours:document.getElementById('settingHours').value.trim()
-  };
-  const {data,error}=await db.from('store_settings').update(values).eq('owner_id',ownerId).select().maybeSingle();
-  if(error){alert('Não foi possível salvar: '+error.message);return}
-  if(!data){alert('Nenhuma configuração foi atualizada. Confira se existe o registro da loja.');return}
-  storeSettings=data;storeWhatsApp=String(data.whatsapp||'').replace(/\D/g,'');
-  renderContact();alert('Informações da loja atualizadas!');
+   name:document.getElementById('catName').value.trim(),
+   description:document.getElementById('catDescription').value.trim(),
+   active:true
+  });
+
+  if(error){
+   alert('Erro ao cadastrar categoria: '+error.message);
+   return;
+  }
+
+  await loadPublic();
+  adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
  };
+
+ document.getElementById('categoryList').innerHTML=categories
+  .filter(c=>!String(c.id).startsWith('demo-'))
+  .map(c=>`
+   <div class="admin-row">
+    <div>
+     <strong>${esc(c.name)}</strong>
+     <small>${esc(c.description||'')}</small>
+    </div>
+    <div class="actions">
+     <button class="secondary" onclick="editCategory('${esc(c.id)}')">Editar</button>
+     <button class="danger" onclick="deleteCategory('${esc(c.id)}')">Excluir</button>
+    </div>
+   </div>
+  `).join('')||'<div class="empty">Nenhuma categoria cadastrada.</div>';
 }
 
-function renderCategoryAdmin(area){
- area.innerHTML=`
- <h3>Cadastrar categoria</h3>
- <form id="categoryForm">
-  <div class="field"><label>Nome da categoria</label><input id="catName" required placeholder="Ex.: Celulares"></div>
-  <div class="field"><label>Descrição</label><input id="catDescription" placeholder="Descrição da categoria"></div>
-  <button class="primary">Adicionar categoria</button>
- </form>
- <h3 style="margin-top:25px">Categorias cadastradas</h3>
- <div class="admin-list" id="categoryList"></div>`;
- document.getElementById('categoryForm').onsubmit=async e=>{
-  e.preventDefault();
-  const {error}=await db.from('categories').insert({
-   owner_id:ownerId,name:document.getElementById('catName').value.trim(),
-   description:document.getElementById('catDescription').value.trim(),active:true
-  });
-  if(error){alert('Erro ao cadastrar categoria: '+error.message);return}
-  await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
- };
- document.getElementById('categoryList').innerHTML=categories.filter(c=>!String(c.id).startsWith('demo-')).map(c=>`
-  <div class="admin-row">
-   <div><strong>${esc(c.name)}</strong><small>${esc(c.description||'')}</small></div>
-   <div class="actions">
-    <button class="secondary" onclick="editCategory('${esc(c.id)}')">Editar</button>
-    <button class="danger" onclick="deleteCategory('${esc(c.id)}')">Excluir</button>
-   </div>
-  </div>`).join('')||'<div class="empty">Nenhuma categoria cadastrada.</div>';
-}
 async function editCategory(id){
- const c=categories.find(x=>String(x.id)===String(id));if(!c)return;
- const name=prompt('Nome da categoria:',c.name);if(name===null)return;
- const description=prompt('Descrição:',c.description||'');if(description===null)return;
- const {error}=await db.from('categories').update({name:name.trim(),description:description.trim()}).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar: '+error.message);return}
- await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
+ if(!currentUser||!ownerId)return;
+
+ const c=categories.find(x=>String(x.id)===String(id));
+ if(!c)return;
+
+ const name=prompt('Nome da categoria:',c.name);
+ if(name===null)return;
+
+ const description=prompt('Descrição:',c.description||'');
+ if(description===null)return;
+
+ const {error}=await db.from('categories')
+  .update({name:name.trim(),description:description.trim()})
+  .eq('id',id)
+  .eq('owner_id',ownerId);
+
+ if(error){
+  alert('Erro ao editar: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
 }
+
 async function deleteCategory(id){
+ if(!currentUser||!ownerId)return;
  if(!confirm('Excluir esta categoria?'))return;
- const {error}=await db.from('categories').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Não foi possível excluir: '+error.message);return}
- await loadPublic();adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
+
+ const {error}=await db.from('categories')
+  .delete()
+  .eq('id',id)
+  .eq('owner_id',ownerId);
+
+ if(error){
+  alert('Não foi possível excluir: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('categories',document.querySelectorAll('.admin-tabs button')[1]);
 }
+
+/* PRODUTOS */
 
 function renderProductAdmin(area){
  const realCategories=categories.filter(c=>!String(c.id).startsWith('demo-'));
+
  area.innerHTML=`
  <h3>Cadastrar produto</h3>
+
  <form id="productForm">
   <div class="field"><label>Nome do produto</label><input id="prodName" required></div>
-  <div class="field"><label>Categoria</label><select id="prodCategory" required><option value="">Selecione</option>${realCategories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
+
+  <div class="field">
+   <label>Categoria</label>
+   <select id="prodCategory" required>
+    <option value="">Selecione</option>
+    ${realCategories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
+   </select>
+  </div>
+
   <div class="field"><label>Descrição</label><textarea id="prodDescription"></textarea></div>
   <div class="field"><label>Preço (R$)</label><input id="prodPrice" type="number" min="0" step="0.01" required></div>
   <div class="field"><label>Estoque</label><input id="prodStock" type="number" min="0" value="0"></div>
   <div class="field"><label>Foto do produto</label><input id="prodImage" type="file" accept="image/*"></div>
   <div class="field"><label><input id="prodFeatured" type="checkbox" style="width:auto"> Destacar em Ofertas</label></div>
-  <button class="primary">Salvar produto</button>
+
+  <button class="primary" type="submit">Salvar produto</button>
  </form>
+
  <h3 style="margin-top:25px">Produtos cadastrados</h3>
- <div class="admin-list" id="productList"></div>`;
+ <div class="admin-list" id="productList"></div>
+ `;
+
  document.getElementById('productForm').onsubmit=saveProduct;
- document.getElementById('productList').innerHTML=products.filter(p=>!String(p.id).startsWith('d')).map(p=>`
-  <div class="admin-row">
-   <div><strong>${esc(p.name)}</strong><small>${money(p.price)} · Estoque: ${esc(p.stock??0)}</small></div>
-   <div class="actions"><button class="secondary" onclick="editProduct('${esc(p.id)}')">Editar</button><button class="danger" onclick="deleteProduct('${esc(p.id)}')">Excluir</button></div>
-  </div>`).join('')||'<div class="empty">Nenhum produto cadastrado.</div>';
+
+ document.getElementById('productList').innerHTML=products
+  .filter(p=>!String(p.id).startsWith('d'))
+  .map(p=>`
+   <div class="admin-row">
+    <div>
+     <strong>${esc(p.name)}</strong>
+     <small>${money(p.price)} · Estoque: ${esc(p.stock??0)}</small>
+    </div>
+    <div class="actions">
+     <button class="secondary" onclick="editProduct('${esc(p.id)}')">Editar</button>
+     <button class="danger" onclick="deleteProduct('${esc(p.id)}')">Excluir</button>
+    </div>
+   </div>
+  `).join('')||'<div class="empty">Nenhum produto cadastrado.</div>';
 }
+
 async function uploadImage(file){
  if(!file)return null;
+
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
  const path=ownerId+'/'+Date.now()+'-'+safeName;
+
  const {error}=await db.storage.from(BUCKET).upload(path,file);
+
  if(error)throw error;
+
  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
+
 async function saveProduct(e){
  e.preventDefault();
+
  let imageUrl=null;
- try{imageUrl=await uploadImage(document.getElementById('prodImage').files[0])}
- catch(err){alert('Erro ao enviar foto: '+err.message);return}
+
+ try{
+  imageUrl=await uploadImage(document.getElementById('prodImage').files[0]);
+ }catch(err){
+  alert('Erro ao enviar foto: '+err.message);
+  return;
+ }
+
  const {error}=await db.from('products').insert({
-  owner_id:ownerId,category_id:document.getElementById('prodCategory').value,
+  owner_id:ownerId,
+  category_id:document.getElementById('prodCategory').value,
   name:document.getElementById('prodName').value.trim(),
   description:document.getElementById('prodDescription').value.trim(),
   price:Number(document.getElementById('prodPrice').value),
   stock:Number(document.getElementById('prodStock').value||0),
-  image_url:imageUrl,active:true,featured:document.getElementById('prodFeatured').checked
+  image_url:imageUrl,
+  active:true,
+  featured:document.getElementById('prodFeatured').checked
  });
- if(error){alert('Erro ao salvar produto: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
+
+ if(error){
+  alert('Erro ao salvar produto: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
 }
+
 async function editProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- const name=prompt('Nome do produto:',p.name);if(name===null)return;
- const description=prompt('Descrição:',p.description||'');if(description===null)return;
- const price=prompt('Preço:',p.price);if(price===null)return;
- const stock=prompt('Estoque:',p.stock??0);if(stock===null)return;
+ if(!currentUser||!ownerId)return;
+
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ const name=prompt('Nome do produto:',p.name);
+ if(name===null)return;
+
+ const description=prompt('Descrição:',p.description||'');
+ if(description===null)return;
+
+ const price=prompt('Preço:',p.price);
+ if(price===null)return;
+
+ const stock=prompt('Estoque:',p.stock??0);
+ if(stock===null)return;
+
  const cat=categories.filter(c=>!String(c.id).startsWith('demo-'));
  const categoryNames=cat.map(c=>c.name).join(', ');
- const categoryName=prompt('Digite o nome exato da categoria ('+categoryNames+'):',cat.find(c=>String(c.id)===String(p.category_id))?.name||'');
+
+ const categoryName=prompt(
+  'Digite o nome exato da categoria ('+categoryNames+'):',
+  cat.find(c=>String(c.id)===String(p.category_id))?.name||''
+ );
+
  if(categoryName===null)return;
- const selected=cat.find(c=>c.name.toLowerCase()===categoryName.trim().toLowerCase());
- if(!selected){alert('Categoria não encontrada.');return}
+
+ const selected=cat.find(c=>
+  c.name.toLowerCase()===categoryName.trim().toLowerCase()
+ );
+
+ if(!selected){
+  alert('Categoria não encontrada.');
+  return;
+ }
+
  const featured=confirm('Deseja destacar este produto em Ofertas?');
+
  const {error}=await db.from('products').update({
-  name:name.trim(),description:description.trim(),price:Number(price),stock:Number(stock),
-  category_id:selected.id,featured
+  name:name.trim(),
+  description:description.trim(),
+  price:Number(price),
+  stock:Number(stock),
+  category_id:selected.id,
+  featured
  }).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
+
+ if(error){
+  alert('Erro ao editar: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
 }
+
 async function deleteProduct(id){
+ if(!currentUser||!ownerId)return;
  if(!confirm('Excluir este produto?'))return;
- const {error}=await db.from('products').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao excluir: '+error.message);return}
- await loadPublic();adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
+
+ const {error}=await db.from('products')
+  .delete()
+  .eq('id',id)
+  .eq('owner_id',ownerId);
+
+ if(error){
+  alert('Erro ao excluir: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('products',document.querySelectorAll('.admin-tabs button')[2]);
 }
+
+/* SERVIÇOS */
 
 function renderServiceAdmin(area){
  area.innerHTML=`
  <h3>Cadastrar serviço</h3>
+
  <form id="serviceForm">
   <div class="field"><label>Nome do serviço</label><input id="serviceName" required placeholder="Ex.: Troca de tela"></div>
   <div class="field"><label>Descrição</label><textarea id="serviceDescription"></textarea></div>
   <div class="field"><label>Preço (opcional)</label><input id="servicePrice" type="number" min="0" step="0.01"></div>
   <div class="field"><label>Foto do serviço</label><input id="serviceImage" type="file" accept="image/*"></div>
-  <button class="primary">Adicionar serviço</button>
+  <button class="primary" type="submit">Adicionar serviço</button>
  </form>
+
  <h3 style="margin-top:25px">Serviços cadastrados</h3>
- <div class="admin-list" id="serviceList"></div>`;
+ <div class="admin-list" id="serviceList"></div>
+ `;
+
  document.getElementById('serviceForm').onsubmit=async e=>{
   e.preventDefault();
+
   let imageUrl=null;
-  try{imageUrl=await uploadImage(document.getElementById('serviceImage').files[0])}
-  catch(err){alert('Erro ao enviar foto: '+err.message);return}
+
+  try{
+   imageUrl=await uploadImage(document.getElementById('serviceImage').files[0]);
+  }catch(err){
+   alert('Erro ao enviar foto: '+err.message);
+   return;
+  }
+
   const {error}=await db.from('repair_services').insert({
-   owner_id:ownerId,name:document.getElementById('serviceName').value.trim(),
+   owner_id:ownerId,
+   name:document.getElementById('serviceName').value.trim(),
    description:document.getElementById('serviceDescription').value.trim(),
    price:Number(document.getElementById('servicePrice').value||0),
-   image_url:imageUrl,active:true
+   image_url:imageUrl,
+   active:true
   });
-  if(error){alert('Erro ao cadastrar: '+error.message);return}
-  await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
+
+  if(error){
+   alert('Erro ao cadastrar: '+error.message);
+   return;
+  }
+
+  await loadPublic();
+  adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
  };
+
  renderServiceList();
 }
+
 function renderServiceList(){
- const list=document.getElementById('serviceList');if(!list)return;
+ const list=document.getElementById('serviceList');
+ if(!list)return;
+
  list.innerHTML=services.map(s=>`
   <div class="admin-row">
-   <div><strong>${esc(s.name)}</strong><small>${esc(s.description||'')} · ${Number(s.price)>0?money(s.price):'A combinar'}</small></div>
-   <div class="actions"><button class="secondary" onclick="editService('${esc(s.id)}')">Editar</button><button class="danger" onclick="deleteService('${esc(s.id)}')">Excluir</button></div>
-  </div>`).join('')||'<div class="empty">Nenhum serviço cadastrado.</div>';
-}
-async function editService(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const name=prompt('Nome do serviço:',s.name);if(name===null)return;
- const description=prompt('Descrição:',s.description||'');if(description===null)return;
- const price=prompt('Preço:',s.price||0);if(price===null)return;
- const {error}=await db.from('repair_services').update({
-  name:name.trim(),description:description.trim(),price:Number(price)
- }).eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao editar serviço: '+error.message);return}
- await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
-}
-async function deleteService(id){
- if(!confirm('Excluir este serviço?'))return;
- const {error}=await db.from('repair_services').delete().eq('id',id).eq('owner_id',ownerId);
- if(error){alert('Erro ao excluir: '+error.message);return}
- await loadPublic();adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
-}
-
-async function renderRequestsAdmin(area){
- area.innerHTML='<h3>Solicitações de assistência</h3><div class="admin-list" id="requestList">Carregando...</div>';
- const {data,error}=await db.from('repair_requests').select('*').order('created_at',{ascending:false});
- const list=document.getElementById('requestList');
- if(error){list.innerHTML='<div class="empty">Não foi possível carregar as solicitações: '+esc(error.message)+'</div>';return}
- if(!data||!data.length){list.innerHTML='<div class="empty">Nenhuma solicitação recebida.</div>';return}
- list.innerHTML=data.map(r=>{
-  const completed=String(r.status).toLowerCase()==='concluída'||String(r.status).toLowerCase()==='concluida';
-  return `<div class="admin-row ${completed?'request-completed':''}">
    <div>
-    <strong>${esc(r.customer_name)} — ${esc(r.device)}</strong>
-    <small>WhatsApp: ${esc(r.customer_phone)}</small>
-    <small>Problema: ${esc(r.problem)}</small>
-    <span class="request-status">${completed?'✓ CONCLUÍDA':'● PENDENTE'}</span>
+    <strong>${esc(s.name)}</strong>
+    <small>${esc(s.description||'')} · ${Number(s.price)>0?money(s.price):'A combinar'}</small>
    </div>
    <div class="actions">
-    ${completed?'<button class="success" disabled>Concluída</button>':`<button class="success" onclick="updateRequest('${esc(r.id)}')">Marcar concluída</button>`}
-    <button class="danger" onclick="deleteRequest('${esc(r.id)}')">Excluir</button>
+    <button class="secondary" onclick="editService('${esc(s.id)}')">Editar</button>
+    <button class="danger" onclick="deleteService('${esc(s.id)}')">Excluir</button>
    </div>
-  </div>`;
+  </div>
+ `).join('')||'<div class="empty">Nenhum serviço cadastrado.</div>';
+}
+
+async function editService(id){
+ if(!currentUser||!ownerId)return;
+
+ const s=services.find(x=>String(x.id)===String(id));
+ if(!s)return;
+
+ const name=prompt('Nome do serviço:',s.name);
+ if(name===null)return;
+
+ const description=prompt('Descrição:',s.description||'');
+ if(description===null)return;
+
+ const price=prompt('Preço:',s.price||0);
+ if(price===null)return;
+
+ const {error}=await db.from('repair_services').update({
+  name:name.trim(),
+  description:description.trim(),
+  price:Number(price)
+ }).eq('id',id).eq('owner_id',ownerId);
+
+ if(error){
+  alert('Erro ao editar serviço: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
+}
+
+async function deleteService(id){
+ if(!currentUser||!ownerId)return;
+ if(!confirm('Excluir este serviço?'))return;
+
+ const {error}=await db.from('repair_services')
+  .delete()
+  .eq('id',id)
+  .eq('owner_id',ownerId);
+
+ if(error){
+  alert('Erro ao excluir: '+error.message);
+  return;
+ }
+
+ await loadPublic();
+ adminTab('services',document.querySelectorAll('.admin-tabs button')[3]);
+}
+
+/* SOLICITAÇÕES DE ASSISTÊNCIA */
+
+async function renderRequestsAdmin(area){
+ if(!currentUser||!ownerId){
+  area.innerHTML='<div class="empty">Apenas o administrador pode visualizar as solicitações.</div>';
+  return;
+ }
+
+ area.innerHTML=`
+  <h3>Solicitações de assistência</h3>
+  <div class="admin-list" id="requestList">Carregando solicitações...</div>
+ `;
+
+ const {data,error}=await db.from('repair_requests')
+  .select('*')
+  .eq('owner_id',ownerId)
+  .order('created_at',{ascending:false});
+
+ const list=document.getElementById('requestList');
+
+ if(!list)return;
+
+ if(error){
+  list.innerHTML='<div class="empty">Não foi possível carregar as solicitações: '+esc(error.message)+'</div>';
+  return;
+ }
+
+ if(!data||!data.length){
+  list.innerHTML='<div class="empty">Nenhuma solicitação recebida.</div>';
+  return;
+ }
+
+ list.innerHTML=data.map(r=>{
+  const status=String(r.status||'').toLowerCase().trim();
+
+  const completed=[
+   'concluída',
+   'concluida',
+   'completed'
+  ].includes(status);
+
+  const date=r.created_at
+   ?new Date(r.created_at).toLocaleString('pt-BR')
+   :'';
+
+  return `
+   <div class="admin-row ${completed?'request-completed':''}">
+    <div>
+     <strong>${esc(r.customer_name)} — ${esc(r.device)}</strong>
+     <small>WhatsApp: ${esc(r.customer_phone)}</small>
+     <small>Problema: ${esc(r.problem)}</small>
+     ${date?`<small>Recebida em: ${esc(date)}</small>`:''}
+     <span class="request-status">${completed?'✓ CONCLUÍDA':'● PENDENTE'}</span>
+    </div>
+
+    <div class="actions">
+     ${completed
+      ?'<button class="success" disabled>✓ Concluída</button>'
+      :`<button class="success" onclick="updateRequest('${esc(r.id)}')">Marcar concluída</button>`
+     }
+
+     <button class="danger" onclick="deleteRequest('${esc(r.id)}')">Excluir</button>
+    </div>
+   </div>
+  `;
  }).join('');
 }
+
+/* MARCAR SOLICITAÇÃO COMO CONCLUÍDA */
+
 async function updateRequest(id){
- if(!currentUser||!ownerId){alert('Apenas o administrador pode fazer isso.');return}
- const {error}=await db.from('repair_requests').update({status:'Concluída'}).eq('id',id);
- if(error){alert('Não foi possível atualizar: '+error.message);return}
+ if(!currentUser||!ownerId){
+  alert('Apenas o administrador pode fazer isso.');
+  return;
+ }
+
+ const {data,error}=await db.from('repair_requests')
+  .update({status:'Concluída'})
+  .eq('id',id)
+  .eq('owner_id',ownerId)
+  .select('id');
+
+ if(error){
+  alert('Não foi possível atualizar: '+error.message);
+  return;
+ }
+
+ if(!data||!data.length){
+  alert('Solicitação não encontrada ou sem permissão para atualizar.');
+  return;
+ }
+
  adminTab('requests',document.querySelectorAll('.admin-tabs button')[4]);
 }
+
+/* EXCLUIR SOLICITAÇÃO — SOMENTE ADMINISTRADOR */
+
 async function deleteRequest(id){
- if(!currentUser||!ownerId){alert('Apenas o administrador pode excluir solicitações.');return}
+ if(!currentUser||!ownerId){
+  alert('Apenas o administrador pode excluir solicitações.');
+  return;
+ }
+
  if(!confirm('Tem certeza que deseja excluir esta solicitação?'))return;
- const {error}=await db.from('repair_requests').delete().eq('id',id);
- if(error){alert('Não foi possível excluir: '+error.message);return}
+
+ const {data,error}=await db.from('repair_requests')
+  .delete()
+  .eq('id',id)
+  .eq('owner_id',ownerId)
+  .select('id');
+
+ if(error){
+  alert('Não foi possível excluir: '+error.message);
+  return;
+ }
+
+ if(!data||!data.length){
+  alert('Solicitação não encontrada ou sem permissão para excluir.');
+  return;
+ }
+
  adminTab('requests',document.querySelectorAll('.admin-tabs button')[4]);
 }
+
+/* INICIALIZAÇÃO */
 
 loadPublic();
 </script>
+
 </body>
 </html>
